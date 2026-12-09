@@ -14,6 +14,7 @@ import retrofit2.http.Path
 
 interface SmartBedApiService {
 
+    // Make form-encoded login request for an OAuth2 token, async call produces a TokenOut Model
     @FormUrlEncoded
     @POST("api/auth/login")
     suspend fun login(
@@ -21,11 +22,13 @@ interface SmartBedApiService {
         @Field("password") password: String
     ): TokenOut
 
+    // Async call to api/beds that produces a list of beds
     @GET("api/beds")
     suspend fun getBeds(
         @Header("Authorization") authorization: String
     ): List<BedOut>
 
+    // Async call to api/beds/{bed_id}/readings/latest that produces the latest ReadingOut model
     @GET("api/beds/{bed_id}/readings/latest")
     suspend fun getLatestReading(
         @Header("Authorization") authorization: String,
