@@ -1,6 +1,5 @@
 package com.smartbed.data
 
-import android.content.ContentValues.TAG
 import android.util.Log
 import com.smartbed.model.BedOut
 import com.smartbed.model.ReadingOut
