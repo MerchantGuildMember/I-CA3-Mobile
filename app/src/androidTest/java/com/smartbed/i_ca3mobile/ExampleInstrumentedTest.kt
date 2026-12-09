@@ -1,4 +1,4 @@
-package com.example.i_ca3mobile
+package com.smartbed.i_ca3mobile
 
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.ext.junit.runners.AndroidJUnit4

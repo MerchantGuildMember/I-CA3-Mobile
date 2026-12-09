@@ -1,4 +1,4 @@
-package com.example.i_ca3mobile
+package com.smartbed.i_ca3mobile
 
 import org.junit.Test
 

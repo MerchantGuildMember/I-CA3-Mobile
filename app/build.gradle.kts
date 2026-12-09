@@ -4,7 +4,7 @@ plugins {
 }
 
 android {
-    namespace = "com.example.i_ca3mobile"
+    namespace = "com.smartbed.i_ca3mobile"
     compileSdk {
         version = release(37)
     }
