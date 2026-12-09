@@ -33,6 +33,6 @@ interface SmartBedApiService {
     suspend fun getLatestReading(
         @Header("Authorization") authorization: String,
         @Path("bed_id") bedId: String
-    ): ReadingOut
+    ): ReadingOut?
 }
 
