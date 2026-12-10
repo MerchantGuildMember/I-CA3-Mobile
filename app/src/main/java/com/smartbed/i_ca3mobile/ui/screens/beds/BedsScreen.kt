@@ -35,6 +35,7 @@ import com.smartbed.model.BedOut
 fun BedsScreen(
     uiState: BedsUiState,
     retryAction: () -> Unit,
+    onBedClick: (String) -> Unit,
     modifier: Modifier = Modifier
 ) {
     when (uiState) {
@@ -45,6 +46,7 @@ fun BedsScreen(
         )
         is BedsUiState.Success -> BedsList(
             beds = uiState.beds,
+            onBedClick = onBedClick,
             modifier = modifier
         )
     }
@@ -82,6 +84,7 @@ private fun ErrorScreen(
 @Composable
 fun BedsList(
     beds: List<BedOut>,
+    onBedClick: (String) -> Unit,
     modifier: Modifier = Modifier
 ) {
     LazyColumn(
@@ -90,7 +93,10 @@ fun BedsList(
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         items(items = beds, key = { it.id }) { bed ->
-            BedCard(bed = bed)
+            BedCard(
+                bed = bed,
+                onClick = { onBedClick(bed.id) }
+            )
         }
     }
 }
@@ -98,9 +104,11 @@ fun BedsList(
 @Composable
 fun BedCard(
     bed: BedOut,
+    onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     Card(
+        onClick = onClick,
         modifier = modifier.fillMaxWidth()
     ) {
         Row(
