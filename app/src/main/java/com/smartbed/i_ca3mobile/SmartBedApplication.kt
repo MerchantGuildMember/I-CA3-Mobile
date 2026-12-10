@@ -1,6 +1,14 @@
 package com.smartbed.i_ca3mobile
 
-// This is the AppContainer
+import android.app.Application
+import com.smartbed.data.AppContainer
 
-class SmartBedApplication {
+class SmartBedApplication : Application() {
+
+    lateinit var container: AppContainer
+
+    override fun onCreate() {
+        super.onCreate()
+        container = AppContainer()
+    }
 }
