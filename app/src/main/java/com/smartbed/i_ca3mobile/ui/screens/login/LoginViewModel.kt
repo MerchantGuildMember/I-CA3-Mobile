@@ -58,6 +58,8 @@ class LoginViewModel(
                 uiState = LoginUiState.Error("Wrong email or password")
             } catch (e: IOException) {
                 uiState = LoginUiState.Error("Can't reach server")
+            } catch (e: Exception) {
+                uiState = LoginUiState.Error("Something went wrong")
             }
         }
     }

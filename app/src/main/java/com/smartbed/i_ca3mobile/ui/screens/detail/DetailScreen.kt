@@ -1,5 +1,6 @@
 package com.smartbed.i_ca3mobile.ui.screens.detail
 
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -14,6 +15,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -161,11 +163,14 @@ private fun OccupancyTile(
     occupied: Boolean,
     modifier: Modifier = Modifier
 ) {
-    val badgeColor = if (occupied) {
-        MaterialTheme.colorScheme.primary
-    } else {
-        MaterialTheme.colorScheme.outline
-    }
+    val badgeColor by animateColorAsState(
+        targetValue = if (occupied) {
+            MaterialTheme.colorScheme.primary
+        } else {
+            MaterialTheme.colorScheme.outline
+        },
+        label = "occupancy"
+    )
     val statusText = if (occupied) "In bed" else "Empty"
 
     Card(modifier = modifier) {
