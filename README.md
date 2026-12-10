@@ -37,7 +37,7 @@ fastapi dev app/main.py --host 0.0.0.0 --port 8000
 Leave that window open. Check `http://localhost:8000/api/health` in a browser. It should say ok.
 
 **After the first time**, you only need `.venv\Scripts\Activate.ps1` and the `fastapi dev ...` line.
-Optional: run `python simulate.py` in a second window so the readings keep changing.
+(`simulate.py` needs an MQTT broker, so skip it. The seeded history is enough for the app.)
 
 ## 2. Connect the emulator to the backend
 
