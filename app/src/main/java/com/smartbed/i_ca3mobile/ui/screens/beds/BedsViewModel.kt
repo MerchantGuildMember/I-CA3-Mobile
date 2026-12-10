@@ -33,7 +33,6 @@ class BedsViewModel(private val repository: SmartBedRepository) : ViewModel() {
         uiState = BedsUiState.Loading
         viewModelScope.launch {
             try {
-                repository.login("carer@example.com", "password123")
                 uiState = BedsUiState.Success(repository.getBeds())
             } catch (e: Exception) {
                 Log.e("BedsViewModel", "Failed to load beds", e)
